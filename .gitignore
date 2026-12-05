@@ -1,0 +1,51 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+backend/.venv/
+
+# Build output
+frontend/dist/
+dist/
+build/
+
+# Local databases and logs
+backend/.mongo-data/
+*.log
+npm-debug.log*
+vite.log
+
+# Tooling
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+coverage/
+.coverage
+htmlcov/
+
+# Temporary
+tmp/
+.tmp/
+*.tmp
+
+# Local portable MongoDB data used for the running demo
+backend/.mongo-data/
+
+# Playwright
+frontend/test-results/
+frontend/playwright-report/
+frontend/blob-report/
+frontend/playwright/.cache/
+*.tsbuildinfo

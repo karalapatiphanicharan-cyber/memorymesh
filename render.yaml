@@ -1,0 +1,40 @@
+# Render Blueprint for the MemoryMesh API.
+# The frontend is deployed separately as a static site (Vercel or Render).
+services:
+  - type: web
+    name: memorymesh-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /ready
+    autoDeploy: false
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: DATABASE_NAME
+        value: memorymesh
+      - key: ENVIRONMENT
+        value: production
+      - key: CORS_ORIGINS
+        sync: false
+      - key: LOG_LEVEL
+        value: INFO
+      - key: DOCS_ENABLED
+        value: "true"
+      - key: TRUST_PROXY_HEADERS
+        value: "true"
+      - key: EMBEDDING_ENABLED
+        value: "true"
+      - key: EMBEDDING_DEVICE
+        value: cpu
+      - key: HF_HOME
+        value: /home/app/.cache/huggingface
+      - key: EXTRACTION_PROVIDER
+        value: auto
+      - key: RATE_LIMIT_ENABLED
+        value: "true"
+      - key: RATE_LIMIT_REQUESTS
+        value: "120"
+      - key: EXPENSIVE_RATE_LIMIT_REQUESTS
+        value: "20"

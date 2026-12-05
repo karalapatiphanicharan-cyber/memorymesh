@@ -1,0 +1,146 @@
+@import "./design-tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-size: 14px;
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-ink font-semibold tracking-[-0.011em];
+  }
+
+  ::selection {
+    background: rgba(139, 156, 251, 0.28);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Scrollbars: thin and quiet */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #313a47 transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: #2b3340;
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: #3a4350;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+  }
+}
+
+@layer components {
+  /* Solid surface card: 1px hairline + minimal shadow. No glassmorphism. */
+  .surface {
+    @apply border border-line bg-card rounded-card shadow-card;
+  }
+
+  .label {
+    @apply text-2xs font-medium uppercase tracking-[0.08em] text-faint;
+  }
+
+  .mono {
+    @apply font-mono tabular-nums;
+  }
+
+  .table-cell {
+    @apply px-4 py-3 text-[13px] align-middle;
+  }
+
+  /* Reusable focus ring for custom interactive surfaces */
+  .ring-focus {
+    @apply outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas;
+  }
+
+  /* React Flow chrome matched to the design system */
+  .react-flow__controls {
+    @apply overflow-hidden rounded-md border border-line shadow-card;
+  }
+
+  .react-flow__controls-button {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    fill: var(--text-muted);
+    width: 26px;
+    height: 26px;
+  }
+
+  .react-flow__controls-button:hover {
+    background: var(--surface-2);
+    fill: var(--text);
+  }
+
+  .react-flow__minimap {
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .react-flow__attribution a {
+    color: var(--text-faint);
+  }
+
+  .react-flow__node {
+    font-family: inherit;
+  }
+
+  .react-flow__edge-textbg {
+    fill: var(--card);
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
